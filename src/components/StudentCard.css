@@ -1,0 +1,48 @@
+.card {
+  width: 100%;
+  max-width: 420px;
+  padding: 30px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  text-align: center;
+}
+
+.card img {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.card h2 {
+  margin: 20px 0 10px;
+  font-size: 40px;
+  color: #6eb1ee;
+}
+
+.card p {
+  margin: 12px 0;
+  line-height: 1.5;
+  color: #5f5a6b;
+}
+
+.card strong {
+  color: #333333;
+}
+
+.btn-contact {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 14px 24px;
+  border-radius: 10px;
+  background-color: #6eb1ee;
+  color: #ffffff;
+  font-size: 18px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-contact:hover {
+  background-color: #4a96dc;
+}
