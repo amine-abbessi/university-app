@@ -1,10 +1,14 @@
 import "./Header.css";
+import logoIsima from "../assets/logo-isima.png";
 
 export const Header = () => {
   return (
     <header className="header">
-      <h1>Liste des étudiants</h1>
-      <p>GLSI 2 - Année universitaire 2026-2027</p>
+      <img src={logoIsima} alt="Logo ISIMA" />
+      <div className="header-titre">
+        <h1>Institut Supérieur d'Informatique de Mahdia</h1>
+        <p>ISIMA</p>
+      </div>
     </header>
   );
 };

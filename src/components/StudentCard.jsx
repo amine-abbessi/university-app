@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import "./StudentCard.css";
 
 function StudentCard(props) {
@@ -53,6 +54,9 @@ function StudentCard(props) {
         <a className="btn-contact" href={`mailto:${etudiant.email}`}>
           Contacter
         </a>
+        <Link className="btn-detail" to={`/etudiants/${etudiant.id}`}>
+          Détails
+        </Link>
         <button type="button" onClick={() => props.onModifier(etudiant)}>
           Modifier
         </button>

@@ -1,0 +1,48 @@
+.detail-etudiant {
+  max-width: 600px;
+  margin: 40px auto 0;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.retour-link {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 8px;
+  background-color: #eedcc4;
+  color: #4a2f1b;
+  font-size: 18px;
+  text-decoration: none;
+}
+
+.retour-link:hover {
+  background-color: #e2c9a6;
+}
+
+.detail-etudiant h2 {
+  margin: 20px 0;
+  font-weight: normal;
+  color: #6eb1ee;
+}
+
+.detail-etudiant img {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.detail-info {
+  max-width: 360px;
+  margin: 30px auto 0;
+  text-align: left;
+}
+
+.detail-info p {
+  margin: 14px 0;
+  color: #5f5a6b;
+}
+
+.detail-info strong {
+  color: #5f5a6b;
+}

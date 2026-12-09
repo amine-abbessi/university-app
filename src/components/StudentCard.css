@@ -40,7 +40,8 @@
 }
 
 .card-actions button,
-.btn-contact {
+.btn-contact,
+.btn-detail {
   padding: 10px 14px;
   border: none;
   border-radius: 8px;
@@ -52,6 +53,7 @@
 }
 
 .card-actions button:hover,
-.btn-contact:hover {
+.btn-contact:hover,
+.btn-detail:hover {
   background-color: #e2c9a6;
 }

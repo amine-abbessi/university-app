@@ -1,11 +1,12 @@
+import { Link } from "react-router-dom";
 import "./Navbar.css";
 
 export const Navbar = () => {
   return (
     <nav className="navbar">
-      <a href="/">Accueil</a>
-      <a href="/etudiants">Étudiants</a>
-      <a href="/contact">Contact</a>
+      <Link to="/">Accueil</Link>
+      <Link to="/etudiants">Étudiants</Link>
+      <Link to="/contact">Contact</Link>
     </nav>
   );
 };

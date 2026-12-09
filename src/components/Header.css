@@ -1,16 +1,36 @@
 .header {
-  padding: 30px 20px;
+  display: grid;
+  grid-template-columns: 160px 1fr 160px;
+  align-items: center;
+  padding: 20px 30px;
   background-color: #eeeeee;
+}
+
+.header img {
+  width: 140px;
+  height: auto;
+}
+
+.header-titre {
   text-align: center;
 }
 
-.header h1 {
-  font-size: 48px;
-  color: #3a6685;
+.header-titre h1 {
+  font-size: 28px;
+  color: #1c1c1c;
 }
 
-.header p {
-  margin-top: 14px;
-  font-size: 18px;
-  color: #555555;
+.header-titre p {
+  margin-top: 10px;
+  font-family: Georgia, serif;
+  font-weight: bold;
+  color: #666666;
+}
+
+@media (max-width: 700px) {
+  .header {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 10px;
+  }
 }

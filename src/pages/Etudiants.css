@@ -1,0 +1,55 @@
+.etudiants {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px 20px 0;
+  text-align: center;
+}
+
+.etudiants h1 {
+  font-size: 44px;
+  font-weight: normal;
+  color: #3a6685;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 15px;
+}
+
+.actions button {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 8px;
+  background-color: #eedcc4;
+  color: #4a2f1b;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.actions button:hover {
+  background-color: #e2c9a6;
+}
+
+.recherche {
+  display: flex;
+  justify-content: center;
+  margin-top: 25px;
+}
+
+.recherche input {
+  width: 100%;
+  max-width: 440px;
+  padding: 12px 14px;
+  border: 1px solid #c9b49a;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.liste-etudiants {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+  justify-items: center;
+  margin-top: 30px;
+}
