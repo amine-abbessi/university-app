@@ -41,19 +41,6 @@ function StudentForm({ onAjouterEtudiant, etudiantAModifier, onModifierEtudiant 
     return Object.keys(nouvellesErreurs).length === 0;
   }
 
-  function reinitialiserFormulaire() {
-    setNom("");
-    setPrenom("");
-    setEmail("");
-    setTelephone("");
-    setFiliere("");
-    setAnneeEtude("");
-    setGroupe("");
-    setVille("");
-    setImage("");
-    setErreurs({});
-  }
-
   function handleSubmit(e) {
     e.preventDefault();
 
@@ -80,7 +67,6 @@ function StudentForm({ onAjouterEtudiant, etudiantAModifier, onModifierEtudiant 
       });
     } else {
       onAjouterEtudiant(nouvelEtudiant);
-      reinitialiserFormulaire();
     }
   }
 
@@ -210,7 +196,9 @@ function StudentForm({ onAjouterEtudiant, etudiantAModifier, onModifierEtudiant 
             const fichier = e.target.files[0];
 
             if (fichier) {
-              setImage(URL.createObjectURL(fichier));
+              const lecteur = new FileReader();
+              lecteur.onload = () => setImage(lecteur.result);
+              lecteur.readAsDataURL(fichier);
             }
           }}
         />

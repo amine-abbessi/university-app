@@ -6,7 +6,14 @@ import { StudentContext } from "../context/StudentContext";
 
 function Etudiants() {
   const [recherche, setRecherche] = useState("");
-  const { etudiants, setEtudiants } = useContext(StudentContext);
+  const {
+    etudiants,
+    loading,
+    error,
+    ajouterEtudiant,
+    modifierEtudiant,
+    supprimerEtudiant,
+  } = useContext(StudentContext);
 
   const [etudiantAModifier, setEtudiantAModifier] = useState(null);
   const [afficherFormulaire, setAfficherFormulaire] = useState(false);
@@ -21,37 +28,27 @@ function Etudiants() {
     setAfficherFormulaire(false);
   }
 
-  function ajouterEtudiant(nouvelEtudiant) {
-    const etudiantAvecId = {
-      ...nouvelEtudiant,
-      id: Date.now(),
-    };
-
-    setEtudiants((anciensEtudiants) => [...anciensEtudiants, etudiantAvecId]);
-    fermerFormulaire();
-  }
-
-  function supprimerEtudiant(id) {
-    setEtudiants((anciensEtudiants) =>
-      anciensEtudiants.filter((etudiant) => etudiant.id !== id),
-    );
-  }
-
-  function modifierEtudiant(etudiant) {
+  function preparerModification(etudiant) {
     setEtudiantAModifier(etudiant);
     setAfficherFormulaire(true);
   }
 
-  function enregistrerModification(etudiantModifie) {
-    setEtudiants((anciensEtudiants) =>
-      anciensEtudiants.map((etudiant) =>
-        etudiant.id === etudiantAModifier.id
-          ? { ...etudiantModifie, id: etudiant.id }
-          : etudiant,
-      ),
-    );
+  async function handleAjouter(nouvelEtudiant) {
+    try {
+      await ajouterEtudiant(nouvelEtudiant);
+      fermerFormulaire();
+    } catch (err) {
+      console.error(err.message);
+    }
+  }
 
-    fermerFormulaire();
+  async function handleModifier(etudiantModifie) {
+    try {
+      await modifierEtudiant(etudiantAModifier.id, etudiantModifie);
+      fermerFormulaire();
+    } catch (err) {
+      console.error(err.message);
+    }
   }
 
   const texteRecherche = recherche.toLowerCase();
@@ -62,6 +59,14 @@ function Etudiants() {
       etudiant.prenom.toLowerCase().includes(texteRecherche) ||
       etudiant.filiere.toLowerCase().includes(texteRecherche),
   );
+
+  if (loading) {
+    return <p className="message">Chargement des étudiants...</p>;
+  }
+
+  if (error) {
+    return <p className="message">Erreur : {error}</p>;
+  }
 
   return (
     <section className="etudiants">
@@ -79,9 +84,9 @@ function Etudiants() {
       {afficherFormulaire && (
         <StudentForm
           key={etudiantAModifier ? etudiantAModifier.id : "nouveau"}
-          onAjouterEtudiant={ajouterEtudiant}
+          onAjouterEtudiant={handleAjouter}
           etudiantAModifier={etudiantAModifier}
-          onModifierEtudiant={enregistrerModification}
+          onModifierEtudiant={handleModifier}
         />
       )}
 
@@ -99,7 +104,7 @@ function Etudiants() {
           <StudentCard
             key={etudiant.id}
             etudiant={etudiant}
-            onModifier={modifierEtudiant}
+            onModifier={preparerModification}
             onSupprimer={supprimerEtudiant}
           />
         ))}

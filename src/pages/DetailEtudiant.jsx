@@ -5,9 +5,13 @@ import "./DetailEtudiant.css";
 
 function DetailEtudiant() {
   const { id } = useParams();
-  const { etudiants } = useContext(StudentContext);
+  const { etudiants, loading } = useContext(StudentContext);
 
   const etudiant = etudiants.find((etudiant) => String(etudiant.id) === id);
+
+  if (loading) {
+    return <p className="chargement">Chargement de l'étudiant...</p>;
+  }
 
   if (!etudiant) {
     return (

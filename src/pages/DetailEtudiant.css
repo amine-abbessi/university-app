@@ -46,3 +46,10 @@
 .detail-info strong {
   color: #5f5a6b;
 }
+
+.chargement {
+  margin: 60px 20px;
+  font-size: 20px;
+  text-align: center;
+  color: #555555;
+}
