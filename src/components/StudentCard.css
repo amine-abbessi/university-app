@@ -31,18 +31,27 @@
   color: #333333;
 }
 
-.btn-contact {
-  display: inline-block;
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
   margin-top: 20px;
-  padding: 14px 24px;
-  border-radius: 10px;
-  background-color: #6eb1ee;
-  color: #ffffff;
-  font-size: 18px;
+}
+
+.card-actions button,
+.btn-contact {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 8px;
+  background-color: #eedcc4;
+  color: #4a2f1b;
+  font-size: 15px;
   text-decoration: none;
   cursor: pointer;
 }
 
+.card-actions button:hover,
 .btn-contact:hover {
-  background-color: #4a96dc;
+  background-color: #e2c9a6;
 }

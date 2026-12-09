@@ -5,10 +5,45 @@
   background-color: #f1f1f1;
 }
 
+.actions {
+  display: flex;
+  justify-content: center;
+  padding: 30px 20px 0;
+}
+
+.actions button {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 8px;
+  background-color: #eedcc4;
+  color: #4a2f1b;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.actions button:hover {
+  background-color: #e2c9a6;
+}
+
+.recherche {
+  display: flex;
+  justify-content: center;
+  padding: 20px 20px 0;
+}
+
+.recherche input {
+  width: 100%;
+  max-width: 440px;
+  padding: 12px 14px;
+  border: 1px solid #c9b49a;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
 .liste-etudiants {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   gap: 30px;
   justify-items: center;
-  padding: 40px 20px 0;
+  padding: 30px 20px 0;
 }
