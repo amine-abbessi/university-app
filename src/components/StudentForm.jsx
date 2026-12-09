@@ -71,7 +71,7 @@ function StudentForm({ onAjouterEtudiant, etudiantAModifier, onModifierEtudiant 
   }
 
   return (
-    <form className="student-form" onSubmit={handleSubmit} noValidate>
+    <form className="student-form" onSubmit={handleSubmit}>
       <h2>{etudiantAModifier ? "Modifier l'étudiant" : "Ajouter un étudiant"}</h2>
 
       <div className="form-group">
@@ -196,9 +196,7 @@ function StudentForm({ onAjouterEtudiant, etudiantAModifier, onModifierEtudiant 
             const fichier = e.target.files[0];
 
             if (fichier) {
-              const lecteur = new FileReader();
-              lecteur.onload = () => setImage(lecteur.result);
-              lecteur.readAsDataURL(fichier);
+              setImage(URL.createObjectURL(fichier));
             }
           }}
         />
