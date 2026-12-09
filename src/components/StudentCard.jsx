@@ -3,7 +3,8 @@ import "./StudentCard.css";
 
 function StudentCard(props) {
   const [coordonneesVisibles, setCoordonneesVisibles] = useState(false);
-  const ville = props.ville || "Non renseignée";
+  const etudiant = props.etudiant;
+  const ville = etudiant.ville || "Non renseignée";
 
   function basculerInformations() {
     setCoordonneesVisibles(!coordonneesVisibles);
@@ -11,33 +12,33 @@ function StudentCard(props) {
 
   return (
     <div className="card">
-      <img src={props.image} alt="Photo de l'étudiant" />
+      {etudiant.image && <img src={etudiant.image} alt="Photo de l'étudiant" />}
 
       <h2>Fiche étudiant</h2>
 
       <p>
-        <strong>Nom & Prénom :</strong> {props.prenom} {props.nom}
+        <strong>Nom & Prénom :</strong> {etudiant.prenom} {etudiant.nom}
       </p>
 
       {coordonneesVisibles && (
         <>
           <p>
-            <strong>Email :</strong> {props.email}
+            <strong>Email :</strong> {etudiant.email}
           </p>
           <p>
-            <strong>Téléphone :</strong> {props.telephone}
+            <strong>Téléphone :</strong> {etudiant.telephone}
           </p>
         </>
       )}
 
       <p>
-        <strong>Filière :</strong> {props.filiere}
+        <strong>Filière :</strong> {etudiant.filiere}
       </p>
       <p>
-        <strong>Année :</strong> {props.anneeEtude}
+        <strong>Année :</strong> {etudiant.anneeEtude}
       </p>
       <p>
-        <strong>Groupe :</strong> {props.groupe}
+        <strong>Groupe :</strong> {etudiant.groupe}
       </p>
       <p>
         <strong>Ville :</strong> {ville}
@@ -49,13 +50,13 @@ function StudentCard(props) {
             ? "Masquer les coordonnées"
             : "Afficher les coordonnées"}
         </button>
-        <a className="btn-contact" href={`mailto:${props.email}`}>
+        <a className="btn-contact" href={`mailto:${etudiant.email}`}>
           Contacter
         </a>
-        <button type="button" onClick={() => props.onModifier(props.id)}>
+        <button type="button" onClick={() => props.onModifier(etudiant)}>
           Modifier
         </button>
-        <button type="button" onClick={() => props.onSupprimer(props.id)}>
+        <button type="button" onClick={() => props.onSupprimer(etudiant.id)}>
           Supprimer
         </button>
       </div>
